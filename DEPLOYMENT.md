@@ -54,6 +54,14 @@ Do not replace unrelated mail records. Avoid wildcard DNS records. Check the cur
 
 The current form previews a message; email delivery is not connected yet. Configure a delivery service separately before enabling Send. No Gmail credentials belong in the public React source or repository.
 
+## Google Search
+
+Search metadata and the canonical homepage URL live in `index.html`. `public/robots.txt` allows crawling and points to `public/sitemap.xml`, which lists the canonical homepage. The phone and icon preview pages retain their `noindex` metadata.
+
+Google Search Console has not been connected, and no sitemap or indexing request has been submitted there. To do that later, add the URL-prefix property `https://byabhishek.me/` in your Google account and complete its ownership verification. Then submit `https://byabhishek.me/sitemap.xml`, inspect `https://byabhishek.me/`, and request indexing. Keep the verification file or meta tag Google gives you in the deployed site. The Search Console interface is the source of truth for verification, sitemap and indexing status.
+
+Publishing a site or requesting indexing does not make it appear immediately in Google. Crawling can take days to weeks and indexing is not guaranteed. See [Google's indexing guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Check URL Inspection for progress rather than repeatedly submitting the same URL.
+
 ## Rebuild on another computer
 
 ```sh
