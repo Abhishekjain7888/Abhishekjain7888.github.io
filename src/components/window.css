@@ -1,0 +1,34 @@
+.os-window { transition: border-color .16s, box-shadow .16s; }
+.os-window.is-opening { animation: window-appear .24s cubic-bezier(.2,.75,.25,1) both; }
+.os-window.is-restoring { animation: window-restore .24s cubic-bezier(.16,1,.3,1) both; }
+.os-window.is-minimizing { animation: window-minimize .18s cubic-bezier(.4,0,.8,.5) both; pointer-events: none; }
+.os-window.is-closing { animation: window-close .16s ease-in both; pointer-events: none; }
+.os-window.is-zooming { transition: left .24s cubic-bezier(.2,.75,.25,1), top .24s cubic-bezier(.2,.75,.25,1), width .24s cubic-bezier(.2,.75,.25,1), height .24s cubic-bezier(.2,.75,.25,1); }
+.os-window.is-manipulating { animation: none; transition: none; will-change: transform, width, height; user-select: none; }
+.os-window.is-manipulating .window-content { pointer-events: none; }
+.window-resize { position: absolute; z-index: 2; padding: 0; background: transparent; touch-action: none; }
+.resize-n, .resize-s { left: 20px; right: 20px; height: 8px; cursor: ns-resize; }
+.resize-n { top: 0; }
+.resize-s { bottom: 0; }
+.resize-e, .resize-w { top: 20px; bottom: 20px; width: 8px; cursor: ew-resize; }
+.resize-e { right: 0; }
+.resize-w { left: 0; }
+.resize-ne, .resize-nw, .resize-se, .resize-sw { width: 18px; height: 18px; }
+.resize-ne, .resize-sw { cursor: nesw-resize; }
+.resize-nw, .resize-se { cursor: nwse-resize; }
+.resize-nw { top: 0; left: 0; }
+.resize-ne { top: 0; right: 0; }
+.resize-sw { bottom: 0; left: 0; }
+.resize-se { bottom: 0; right: 0; width: 30px; height: 30px; }
+.resize-se:after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px; border-right: 2px solid #d8cce673; border-bottom: 2px solid #d8cce673; border-radius: 0 0 3px; }
+.resize-se:hover:after, .resize-se:focus-visible:after { border-color: #dfc8ff; }
+.window-resize:focus-visible { outline-offset: -5px; }
+@keyframes window-appear { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes window-restore { from { opacity: 0; transform: translate(var(--dock-x,0px), var(--dock-y,100px)) scale(.16); } to { opacity: 1; transform: none; } }
+@keyframes window-minimize { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--dock-x,0px), var(--dock-y,100px)) scale(.16); } }
+@keyframes window-close { to { opacity: 0; transform: translateY(8px) scale(.96); } }
+@media (max-width: 700px) {
+  .os-window[inert]:not(.is-minimizing):not(.is-closing) { visibility: hidden; }
+  .window-resize.resize-se { width: 36px; height: 36px; }
+  .resize-se:after { width: 12px; height: 12px; right: 7px; bottom: 7px; }
+}

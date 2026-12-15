@@ -1,0 +1,30 @@
+.app-window-learning .window-content { overflow: hidden; }
+.learning-app { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.learning-toolbar { flex: 0 0 auto; padding: 12px 18px; border-bottom: 1px solid #ffffff12; background: #26262f; }
+.learning-tabs { display: flex; gap: 4px; max-width: 620px; margin-inline: auto; padding: 4px; border-radius: 11px; background: #19191f; border: 1px solid #ffffff09; }
+.learning-tabs button { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 9px 10px; border-radius: 7px; background: transparent; color: #b6b2c1; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .18s, color .18s; }
+.learning-tabs button:hover { background: #ffffff08; color: #f3effa; }
+.learning-tabs button[aria-selected=true] { background: #45414e; color: #fff; box-shadow: 0 1px 4px #0004, inset 0 1px #ffffff18; }
+.learning-tabs button:focus-visible { outline: 2px solid #ccb5f3; outline-offset: -2px; }
+.learning-tabs svg { flex-shrink: 0; }
+.learning-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.learning-panel[hidden] { display: none; }
+.learning-panel:focus-visible { outline: 2px solid #ccb5f3; outline-offset: -3px; }
+.learning-panel .app-intro h1 { font-size: clamp(24px, 4.5cqi, 31px); }
+
+@container (max-width: 420px) {
+  .learning-toolbar { padding: 10px 8px; }
+  .learning-tabs { gap: 2px; padding: 3px; }
+  .learning-tabs button { padding-inline: 5px; }
+  .learning-tabs button svg { display: none; }
+  .learning-panel .app-page { padding: 24px 18px; }
+  .learning-panel .segmented { display: flex; flex-wrap: wrap; }
+  .learning-panel .segmented button { flex: 1 1 auto; font-size: 14px; padding: 8px; }
+  .learning-panel .study-folder>div { flex-wrap: wrap; }
+  .learning-panel .study-folder>div>span { width: 100%; margin-left: 35px; }
+  .learning-panel .certificate-list details { padding: 16px; }
+  .learning-panel .certificate-list summary { gap: 12px; }
+  .learning-panel .certificate-list summary>div { min-width: 0; overflow-wrap: anywhere; }
+  .learning-panel .certificate-icon { width: 36px; height: 46px; }
+  .learning-panel .certificate-list h2 { font-size: 17px; }
+}

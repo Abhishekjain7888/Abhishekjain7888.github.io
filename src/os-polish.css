@@ -1,0 +1,217 @@
+/* Desktop finish: layout, materials and input targets.
+   App icons and the clock have their own editable component stylesheets. */
+:root { --muted: #aeaaba; --line: #ffffff12; }
+.wallpaper-violet { --wallpaper-bg: #151425; --ribbon-light: #cab2fa; --ribbon-mid: #73659d; --ribbon-dark: #34345d; --glow: #9c71d2; }
+.wallpaper-blue { --wallpaper-bg: #10202c; --ribbon-light: #a2dce9; --ribbon-mid: #4b8ba5; --ribbon-dark: #24465f; --glow: #63b3bf; }
+.wallpaper-rose { --wallpaper-bg: #281a24; --ribbon-light: #f0c7b6; --ribbon-mid: #aa7384; --ribbon-dark: #613b53; --glow: #d0878d; }
+.wallpaper-glow { background: radial-gradient(ellipse at 83% 12%, color-mix(in srgb, var(--glow), transparent 45%), transparent 52%), radial-gradient(ellipse at 10% 80%, #303650, transparent 60%); }
+.ribbon-art { opacity: .94; width: 118%; left: -9%; filter: drop-shadow(0 -24px 48px #07061680); }
+.menu-bar { height: 40px; background: #171421b8; border-bottom-color: #ffffff14; }
+.system-brand .system-logo { width: 26px; height: 26px; flex-shrink: 0; border-radius: 7px; overflow: hidden; background: #000; }
+.system-brand .system-logo img { width: 100%; height: 100%; }
+.reduced-motion .system-brand .system-logo .static-logo { font-size: 11px; }
+.desktop { top: 40px; }
+.menu-left, .menu-right { gap: 16px; }
+.menu-icon { min-width: 29px; min-height: 29px; display: grid; place-items: center; }
+.menu-clock-button { display: flex; align-items: center; gap: 12px; background: transparent; padding: 6px 8px; margin-right: -8px; border-radius: 6px; }
+.menu-clock-button:hover, .menu-clock-button[aria-expanded=true] { background: #ffffff12; }
+.menu-clock-button>svg { color: #d0c5e3; }
+.desktop-apps { top: 28px; left: 15px; gap: 13px; }
+.desktop-shortcut { width: 84px; gap: 6px; padding: 7px 0; }
+.desktop-shortcut>span:last-child { font-size: 12px; font-weight: 500; letter-spacing: .01em; text-shadow: 0 1px 5px #090617; }
+.desktop-shortcut .app-icon { width: 59px; height: 59px; }
+.desktop-shortcut:hover .app-icon { transform: translateY(-3px); }
+.desktop-signature { right: 328px; bottom: 114px; opacity: .44; }
+.desktop-signature strong { font-size: 24px; }
+.desktop-signature>span { font-size: 8px; letter-spacing: .18em; }
+.desktop-signature p { font-size: 10px; }
+.desktop-hint { bottom: 18px; opacity: .72; font-size: 10px; }
+.window-layer { z-index: 5; }
+.os-window { border-color: #bdb7d338; border-radius: 16px; background: #20212a; box-shadow: 0 28px 70px #0806177a, 0 8px 20px #03020d4d, 0 0 0 1px #09061422; }
+.os-window.active-window { border-color: #e4dff44d; }
+.os-window:not(.active-window) { filter: saturate(.85); }
+.window-bar { height: 48px; flex-basis: 48px; padding: 0 10px; gap: 8px; background: linear-gradient(#36343f, #2c2b35); border-bottom: 1px solid #0006; }
+.os-window:not(.active-window) .window-bar { background: #282831; }
+.window-bar:focus-visible { outline-offset: -4px; }
+.window-controls { width: 84px; flex: 0 0 84px; gap: 0; }
+.window-controls button { position: relative; width: 28px; height: 32px; border-radius: 7px; background: transparent; box-shadow: none; }
+.window-controls button:before { content: ''; position: absolute; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0002; }
+.window-controls .window-close:before { background: #ff625b; }
+.window-controls .window-minimize:before { background: #ffbe3c; }
+.window-controls .window-maximize:before { background: #2ecc53; }
+.window-controls .window-maximize:disabled:before { background: #7b7885; }
+.window-controls svg { position: relative; z-index: 1; }
+.window-controls button:hover { background: #ffffff0b; }
+.window-title { flex: 1; justify-content: center; min-width: 0; font-size: 12px; color: #ebe7f3; }
+.window-title>span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window-title .app-icon { width: 23px; height: 23px; flex: 0 0 23px; }
+.window-bar-tag { width: 84px; flex: 0 0 84px; font-size: 10px; color: #9d95b0; }
+.window-content { container-type: inline-size; }
+.resize-handle { width: 24px; height: 24px; background: none; clip-path: none; }
+.resize-handle:after { content: ''; position: absolute; width: 10px; height: 10px; bottom: 4px; right: 4px; border-bottom: 2px solid #ffffff3a; border-right: 2px solid #ffffff3a; border-radius: 0 0 3px; }
+.welcome-layout { min-height: 100%; height: auto; }
+.finder-sidebar { width: 140px; padding: 23px 9px 18px; background: #26252f; }
+.finder-sidebar>p { color: #aaa3b7; letter-spacing: .08em; padding-left: 9px; }
+.finder-sidebar>button { gap: 8px; font-size: 12px; padding: 8px; margin-bottom: 5px; color: #c6c0d3; }
+.finder-sidebar>button .app-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+.finder-sidebar>button.selected { background: #8e7bc035; color: #f2ebff; box-shadow: inset 0 1px #ffffff07; }
+.sidebar-bottom { padding-inline: 4px; color: #a59bb7; font-size: 10px; }
+.welcome-main { padding: 23px 27px 20px; background: radial-gradient(ellipse at 90% 0%, #8c78b514, transparent 65%); }
+.welcome-breadcrumb { color: #a399b4; font-size: 11px; }
+.welcome-breadcrumb>span:last-child { color: #d0c8df; }
+.welcome-hero { gap: 16px; padding-top: 27px; }
+.welcome-kicker { font-size: 9px; letter-spacing: .095em; color: #b8a6d6; }
+.welcome-hero h1 { font-size: clamp(42px, 6.5cqi, 58px); line-height: 1.1; letter-spacing: -2px; margin-block: 14px 17px; font-weight: 650; }
+.welcome-hero h1 span { color: #cbb6f4; }
+.welcome-hero p { font-size: 15px; line-height: 1.75; color: #b8b1c4; }
+.welcome-emblem { width: 115px; height: 160px; }
+.welcome-emblem .profile-logo { width: 89px; height: 89px; border-radius: 23px; box-shadow: 0 17px 30px #0007, 0 0 35px #a690db1c; }
+.emblem-ring { width: 112px; height: 112px; border-color: #bba0e62e; }
+.emblem-ring:after { inset: -8px; border-color: #bba0e620; }
+.emblem-label { font-size: 10px; color: #bca9d1; bottom: 3px; }
+.welcome-details { font-size: 11px; gap: 12px; margin-top: 22px; padding-block: 16px; }
+.welcome-details>span+span { padding-left: 12px; }
+.welcome-section-heading { margin-block: 21px 12px; }
+.welcome-section-heading h2 { color: #ded7eb; font-size: 14px; }
+.welcome-section-heading>span { color: #9b90ad; font-size: 10px; }
+.quick-files { gap: 10px; }
+.quick-files>button { border-radius: 11px; padding: 14px 12px 13px; background: linear-gradient(145deg,#ffffff05,#ffffff02); border-color: #ffffff12; }
+.quick-files .app-icon { width: 36px; height: 36px; }
+.quick-files strong { font-size: 13px; margin-top: 12px; }
+.quick-files button>span:last-child { font-size: 11px; line-height: 1.5; }
+.welcome-footnote { margin-top: 22px; font-size: 10px; line-height: 1.7; color: #a399b4; }
+.welcome-footnote>svg { flex-shrink: 0; }
+.app-intro h1, .about-heading h1 { color: #eee9f6; }
+.app-intro>p:last-child:not(.eyebrow), .bio-copy { color: #beb7cb; }
+.skill-tile { background: linear-gradient(135deg,#ffffff05,transparent); border-color: #ffffff12; }
+.timeline-detail, .certificate-list summary>div>span, .course-footnote, .settings-note, .terminal-status { color: #a498b5; }
+.mail-footer>span, .mail-signature span { color: #b4a6c3; }
+.skill-level { color: #c1aed4; }
+.dock { background: linear-gradient(180deg, #51515c99, #292930b8); border-color: #ffffff30; border-radius: 23px; padding: 11px 13px 15px; gap: 9px; backdrop-filter: blur(26px) saturate(1.2); box-shadow: 0 15px 35px #0007, inset 0 1px #ffffff24; }
+.dock-app .app-icon { width: 52px; height: 52px; }
+.dock-app.app-running:after { width: 4px; height: 4px; bottom: -8px; left: calc(50% - 2px); background: #ffffff98; }
+.dock-app.dock-active:after { background: #fff; box-shadow: none; }
+.dock-tooltip { color: #f0eaf9; font-size: 12px; bottom: calc(100% + 20px); }
+.dock-app:active .app-icon { transform: translateY(-4px) scale(.97); }
+.dock-divider { background: #ffffff29; margin-inline: 3px; }
+.launcher[open] { display: flex; flex-direction: column; }
+.launcher-results { min-height: 0; flex: 1 1 auto; max-height: none; overscroll-behavior: contain; }
+.launcher-search, .launcher-footer { flex-shrink: 0; }
+.launcher-results>button { min-height: 62px; }
+.launcher-results>button.launcher-selected { background: #a38ac830; }
+.launcher-results>button>div>span { color: #b7a7c9; }
+.launcher-footer { color: #b4a4c5; }
+@container (max-width: 660px) {
+  .finder-sidebar { width: 120px; padding-inline: 6px; }
+  .finder-sidebar>button { font-size: 11px; gap: 6px; padding-inline: 6px; }
+  .welcome-main { padding: 21px 22px 20px; }
+  .welcome-hero { gap: 10px; }
+  .welcome-hero h1 { font-size: 44px; }
+  .welcome-kicker { font-size: 8px; }
+  .welcome-emblem { width: 83px; }
+  .welcome-emblem .profile-logo { width: 67px; height: 67px; border-radius: 18px; }
+  .emblem-ring { width: 82px; height: 82px; }
+  .emblem-label { display: none; }
+  .welcome-hero p { font-size: 14px; }
+  .wide-break { display: none; }
+  .welcome-details { flex-wrap: wrap; row-gap: 9px; }
+  .welcome-details>span:last-child { padding-left: 0; border-left: 0; }
+  .quick-files strong { font-size: 12px; }
+  .quick-files button>span:last-child { font-size: 10px; }
+  .quick-files>button { padding-inline: 10px; }
+}
+@container (max-width: 510px) {
+  .finder-sidebar { display: none; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .app-page { padding: 26px 24px; }
+  .mail-fields, .mail-toolbar, .mail-footer { padding-inline: 20px; }
+  .mail-body { padding: 24px; }
+  .welcome-details>span:last-child { width: 100%; }
+  .welcome-section-heading>span { display: none; }
+  .profile-facts { grid-template-columns: 1fr 1fr; }
+  .profile-facts>div:first-child { grid-column: 1 / -1; }
+  .study-folder ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 1049px) and (min-width: 701px) {
+  .desktop-signature { right: 310px; }
+  .dock { gap: 6px; }
+  .dock-app .app-icon { width: 47px; height: 47px; }
+}
+@media (max-width: 700px) {
+  .menu-bar { height: 44px; padding-inline: 10px; }
+  .menu-left, .menu-right { gap: 6px; }
+  .menu-left .system-brand span { font-size: 12px; }
+  .menu-clock-button { gap: 8px; margin: 0; padding-inline: 4px; }
+  .menu-clock-button>svg { width: 14px; }
+  .menu-clock>span { display: none; }
+  .desktop { top: 44px; }
+  .desktop-apps { left: 15px; right: 15px; top: 36px; grid-template-columns: repeat(3,1fr); gap: 20px 8px; }
+  .desktop-shortcut { width: 100%; padding: 12px 0; gap: 10px; }
+  .desktop-shortcut .app-icon { width: 65px; height: 65px; }
+  .desktop-shortcut>span:last-child { font-size: 13px; }
+  .desktop-signature { right: 10px; left: 10px; bottom: 160px; }
+  .desktop-signature strong { font-size: 30px; }
+  .desktop-hint { bottom: 108px; font-size: 11px; }
+  .window-bar { flex-basis: 50px; height: 50px; padding-inline: 3px; gap: 5px; cursor: grab; }
+  .window-controls { width: 108px; flex-basis: 108px; }
+  .window-controls button { width: 36px; height: 42px; }
+  .window-controls button:before { width: 13px; height: 13px; }
+  .window-controls svg { opacity: .8; }
+  .window-title { justify-content: flex-start; font-size: 11px; gap: 7px; }
+  .window-title .app-icon { width: 21px; height: 21px; flex-basis: 21px; }
+  .window-bar-tag { display: none; }
+  .welcome-main { padding: 23px 23px 24px; }
+  .welcome-hero { padding-top: 29px; gap: 10px; }
+  .welcome-hero h1 { font-size: clamp(40px,11vw,48px); }
+  .welcome-hero p { font-size: 15px; line-height: 1.8; }
+  .welcome-kicker { font-size: 8px; }
+  .welcome-emblem { margin-top: 12px; height: 145px; }
+  .welcome-details { font-size: 11px; gap: 14px; }
+  .welcome-section-heading h2 { font-size: 14px; }
+  .quick-files .app-icon { width: 36px; height: 36px; }
+  .quick-files strong { font-size: 12px; }
+  .quick-files button>span:last-child { font-size: 10px; }
+  .welcome-footnote { font-size: 10px; }
+  .dock { width: calc(100% - 16px); max-width: 320px; padding: 7px 6px 12px; gap: 0; border-radius: 21px; bottom: 10px; overflow: visible; }
+  .dock-app { display: grid; place-items: center; flex: 1 1 0; min-width: 0; height: 46px; padding: 0; }
+  .dock-app .app-icon { width: min(40px,100%); height: auto; aspect-ratio: 1; }
+  .dock-app.app-running:after { bottom: -6px; }
+  .dock-divider { margin-inline: 0; }
+  .desktop-dock-button, .dock-divider { display: none; }
+  .dock-app:hover .app-icon { transform: translateY(-3px); }
+  .dock-tooltip { display: none; }
+  .launcher { max-height: 80dvh; top: 9%; }
+  .launcher-results { max-height: none; }
+  .setting-row { gap: 14px; }
+  .switch { width: 44px; height: 28px; padding: 4px; border-radius: 16px; }
+  .switch>span { width: 18px; height: 18px; }
+  .switch[aria-checked=true]>span { transform: translateX(16px); }
+}
+@media (max-height: 720px) and (min-width: 701px) {
+  .desktop-apps { top: 13px; gap: 7px; }
+  .desktop-shortcut { padding-block: 3px; }
+  .desktop-shortcut .app-icon { width: 44px; height: 44px; }
+  .desktop-shortcut>span:last-child { font-size: 11px; }
+  .dock { padding-block: 8px 13px; }
+  .dock-app .app-icon { width: 45px; height: 45px; }
+  .desktop-signature { display: none; }
+}
+@media (max-width: 360px) {
+  .welcome-emblem { display: none; }
+  .welcome-hero h1 { font-size: 44px; }
+  .menu-clock-button>svg { display: none; }
+  .welcome-main { padding-inline: 21px; }
+  .quick-files>button { padding-inline: 8px; }
+}
+
+/* Content follows the window width when a visitor resizes it. */
+@container (max-width: 400px) {
+  .welcome-emblem { display: none; }
+  .welcome-main { padding-inline: 20px; }
+  .welcome-hero h1 { font-size: clamp(35px, 12cqi, 45px); }
+  .welcome-hero p { font-size: 16px; }
+  .welcome-hero>div { min-width: 0; }
+  .profile-facts { grid-template-columns: 1fr; }
+  .profile-facts>div:first-child { grid-column: auto; }
+  .about-heading h1 { font-size: 25px; }
+}

@@ -1,0 +1,91 @@
+{
+  "apps": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "colour": [
+        "#73d5ff",
+        "#2073ed"
+      ]
+    },
+    {
+      "id": "about",
+      "name": "About me",
+      "colour": [
+        "#c1b0ff",
+        "#7450d7"
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Skills",
+      "colour": [
+        "#86e4bc",
+        "#238f6b"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "colour": [
+        "#ffd17f",
+        "#e1802f"
+      ]
+    },
+    {
+      "id": "courses",
+      "name": "Certificates",
+      "colour": [
+        "#f4b4cb",
+        "#bf5479"
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "colour": [
+        "#96c5ff",
+        "#407de9"
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "colour": [
+        "#505b6d",
+        "#202833"
+      ]
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "colour": [
+        "#b9bfce",
+        "#747d92"
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "id": "graphite",
+      "letter": "A",
+      "name": "Graphite",
+      "description": "Dark ceramic tiles. Ivory symbols. A little warmth.",
+      "detail": "My pick for the Luffy wallpaper."
+    },
+    {
+      "id": "glass",
+      "letter": "B",
+      "name": "Glass",
+      "description": "Transparent tiles with bright, sculpted symbols.",
+      "detail": "A lighter, more minimal dock."
+    },
+    {
+      "id": "colour",
+      "letter": "C",
+      "name": "Colour",
+      "description": "Rich colour and simple, recognisable app shapes.",
+      "detail": "Closer to a familiar desktop OS."
+    }
+  ]
+}

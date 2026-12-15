@@ -1,0 +1,44 @@
+/* Transparent weekday / date / time composition, inspired by KDE Modern Clock.
+   Original React and geometric SVG implementation; no KDE runtime or bundled font. */
+.desktop-clock { position: absolute; z-index: 2; top: clamp(110px, 19vh, 190px); right: 24px; width: 260px; color: #f7f3ff; text-align: center; pointer-events: none; user-select: none; }
+.modern-clock { display: flex; flex-direction: column; align-items: center; width: 100%; filter: drop-shadow(0 2px 9px #09061760); }
+.modern-clock-day { width: 100%; max-height: 45px; overflow: visible; }
+.modern-clock-date { display: block; margin-top: 20px; font: 500 10px/1.5 var(--display); letter-spacing: .17em; white-space: nowrap; }
+.modern-clock-time { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 13px; font: 450 16px/1.5 'DM Sans', sans-serif; letter-spacing: .13em; font-variant-numeric: tabular-nums; }
+.modern-clock-time>span { font-size: 12px; opacity: .7; }
+.showing-desktop .desktop-clock { width: min(680px, calc(100% - 300px)); right: auto; left: 50%; top: 33%; transform: translate(-50%,-50%); }
+.showing-desktop .modern-clock-day { max-height: 92px; }
+.showing-desktop .modern-clock-date { margin-top: 30px; font-size: 16px; letter-spacing: .22em; }
+.showing-desktop .modern-clock-time { font-size: 24px; margin-top: 18px; gap: 20px; }
+.showing-desktop .modern-clock-time>span { font-size: 16px; }
+/* Place the clock in the image's negative space, clear of Luffy's raised fist. */
+@media (min-width: 701px) {
+  .wallpaper-luffy.showing-desktop .desktop-clock { left: 24%; top: 35%; width: min(480px, 38vw); }
+}
+@media (min-width: 701px) and (max-width: 1049px) {
+  .desktop-clock { width: 236px; right: 16px; }
+  .modern-clock-date { font-size: 9px; }
+}
+@media (min-width: 701px) and (max-width: 899px) {
+  .has-open-window .desktop-clock { opacity: .75; }
+  .showing-desktop .desktop-clock { width: min(580px,calc(100% - 220px)); }
+}
+@media (max-width: 700px) {
+  .desktop-clock, .showing-desktop .desktop-clock { left: 50%; right: auto; top: 33%; width: min(340px,calc(100% - 48px)); transform: translate(-50%,-50%); }
+  .modern-clock-day, .showing-desktop .modern-clock-day { max-height: 44px; }
+  .modern-clock-date, .showing-desktop .modern-clock-date { margin-top: 16px; font-size: 10px; letter-spacing: .16em; }
+  .modern-clock-time, .showing-desktop .modern-clock-time { margin-top: 10px; font-size: 17px; gap: 14px; }
+  .modern-clock-time>span, .showing-desktop .modern-clock-time>span { font-size: 12px; }
+  .desktop .desktop-signature { display: none; }
+}
+@media (max-height: 650px) and (max-width: 700px) {
+  .desktop-clock, .showing-desktop .desktop-clock { top: 32%; }
+  .modern-clock-day, .showing-desktop .modern-clock-day { max-height: 34px; }
+  .modern-clock-date, .showing-desktop .modern-clock-date { margin-top: 12px; font-size: 9px; }
+  .modern-clock-time, .showing-desktop .modern-clock-time { margin-top: 7px; font-size: 15px; }
+  .desktop .desktop-hint { display: none; }
+}
+@media (max-width: 700px) {
+  .wallpaper-luffy .wallpaper-image { position: absolute; top: 160px; height: calc(100% - 225px); object-position: center; }
+  .wallpaper-luffy .desktop-clock { top: 30px; transform: translateX(-50%); }
+}

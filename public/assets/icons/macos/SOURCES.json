@@ -1,0 +1,17 @@
+{
+  "name": "WhiteSur macOS-style app icons",
+  "repository": "https://github.com/vinceliuice/WhiteSur-icon-theme",
+  "revision": "73d8040da51a9ed74e47c7366e7e9ff437601a5c",
+  "license": "GPL-3.0",
+  "files": {
+    "welcome.svg": "src/apps/scalable/file-manager.svg",
+    "about.svg": "original/addressbook.svg",
+    "skills.svg": "src/apps/scalable/visual-studio-code.svg",
+    "education.svg": "original/accessories-dictionary.svg",
+    "courses.svg": "original/eog.svg",
+    "contact.svg": "original/internet-mail.svg",
+    "terminal.svg": "src/apps/scalable/terminal.svg",
+    "desktop.svg": "src/devices/scalable/computer.svg"
+  },
+  "modifications": "SVG artwork is unmodified; files are renamed for portfolio app IDs."
+}

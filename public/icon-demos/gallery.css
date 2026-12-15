@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #eeedf1; background: #101114; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #ffc39c; outline-offset: 5px; }
+main { max-width: 1160px; margin: auto; padding: 0 32px 32px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 25px 0; border-bottom: 1px solid #ffffff12; margin-bottom: 45px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.brand img { width: 29px; height: 29px; border-radius: 8px; }
+.back { color: #acabb7; font-size: 14px; }
+.back:hover { color: #fff; }
+.eyebrow { color: #bda99d; font-size: 11px; letter-spacing: .19em; margin: 0 0 14px; }
+h1 { margin: 0; font-size: clamp(30px,4.3vw,48px); font-weight: 550; letter-spacing: -.055em; line-height: 1.15; }
+.intro-copy { color: #adacb7; font-size: 16px; line-height: 1.7; max-width: 700px; margin: 16px 0 28px; }
+.options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 24px; }
+.option { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 20px; border: 1px solid #ffffff14; border-radius: 16px; background: #1a1b20; transition: background .2s, border-color .2s, transform .2s; }
+.option:hover { border-color: #ffffff40; transform: translateY(-2px); }
+.option[aria-pressed=true] { background: #211f20; border-color: #edb98a; }
+.option-heading { display: flex; align-items: center; gap: 10px; }
+.option-letter { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #ffffff0b; color: #c0bcc9; font-size: 12px; }
+.option[aria-pressed=true] .option-letter { color: #201b17; background: #f2c49f; }
+.option strong { font-size: 18px; font-weight: 550; letter-spacing: -.3px; }
+.option-description { min-height: 44px; margin: 12px 0 19px; color: #b1adb8; font-size: 14px; line-height: 1.6; }
+.option-samples { display: flex; gap: 10px; }
+.option-samples img { width: 43px; height: 43px; }
+.preview-stage { height: 430px; position: relative; overflow: hidden; border: 1px solid #ffffff18; border-radius: 22px; background: #000 url('/assets/wallpapers/luffy-red.png') center 56% / cover no-repeat; }
+.preview-stage:before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0002,transparent 40%,#0009); pointer-events: none; }
+.preview-caption { position: absolute; left: 24px; right: 24px; top: 23px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.preview-caption>span:first-child { font-size: 15px; font-weight: 500; }
+.preview-caption>span:last-child { font-size: 10px; letter-spacing: .16em; color: #c3bcc7; }
+.preview-dock { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 10px; width: min(664px,calc(100% - 36px)); border-radius: 23px; padding: 14px 17px; border: 1px solid #ffffff25; background: #171719e0; box-shadow: 0 18px 35px #0008, inset 0 1px #ffffff09; backdrop-filter: blur(25px); transition: background .25s, border-color .25s; }
+[data-style=glass] .preview-dock { background: #d5dded15; border-color: #ffffff45; box-shadow: 0 18px 35px #0008, inset 0 1px #ffffff33; }
+[data-style=colour] .preview-dock { background: #c5c2d32e; border-color: #fff4; }
+.preview-app { display: grid; place-items: center; min-width: 0; position: relative; background: none; border: 0; padding: 0; }
+.preview-app img { width: min(60px,100%); aspect-ratio: 1; filter: drop-shadow(0 4px 4px #0004); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.preview-app:hover img, .preview-app:focus-visible img { transform: translateY(-9px) scale(1.13); }
+.preview-app:active img { transform: translateY(-6px) scale(.98); }
+.preview-app:has(+ .preview-app:hover) img, .preview-app:hover + .preview-app img { transform: translateY(-3px) scale(1.04); }
+.icon-name { pointer-events: none; position: absolute; bottom: calc(100% + 19px); left: 50%; transform: translate(-50%,5px); padding: 7px 10px; background: #24242cef; border: 1px solid #ffffff30; border-radius: 7px; color: #f2edf7; font-size: 12px; white-space: nowrap; opacity: 0; transition: opacity .15s, transform .15s; }
+.preview-app:hover .icon-name, .preview-app:focus-visible .icon-name { opacity: 1; transform: translate(-50%,0); }
+.preview-footer { display: flex; justify-content: space-between; gap: 20px; color: #b8b1bc; font-size: 13px; line-height: 1.6; padding: 4px 2px 24px; }
+.preview-footer p { margin-block: 12px; }
+.preview-footer p:last-child { color: #92909d; }
+footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff12; padding-top: 24px; color: #b8b2bc; font-size: 14px; line-height: 1.7; }
+footer a { color: #f0c39e; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 720px) {
+  main { padding: 0 18px 28px; }
+  header { margin-bottom: 32px; }
+  .options { gap: 9px; }
+  .option { padding: 13px 11px; border-radius: 12px; }
+  .option-heading { gap: 6px; }
+  .option strong { font-size: 15px; }
+  .option-letter { width: 19px; height: 21px; font-size: 10px; }
+  .option-description { font-size: 12px; min-height: 76px; margin-bottom: 13px; }
+  .option-samples { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; }
+  .option-samples img { width: 34px; height: 34px; }
+  .preview-stage { height: 350px; background-size: auto 135%; background-position: center 25%; }
+  .preview-dock { grid-template-columns: repeat(7,minmax(0,1fr)); width: calc(100% - 20px); gap: 4px; padding: 12px 6px; border-radius: 17px; bottom: 24px; }
+  .preview-app[data-app=desktop] { display: none; }
+  .preview-app img { width: min(42px,100%); }
+  .preview-caption { left: 18px; right: 18px; }
+  .preview-footer, footer { flex-direction: column; gap: 0; }
+  .preview-footer p:last-child { display: none; }
+  footer { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition: none !important; } }
