@@ -52,7 +52,11 @@ Do not replace unrelated mail records. Avoid wildcard DNS records. Check the cur
 
 ## Contact form
 
-The current form previews a message; email delivery is not connected yet. Configure a delivery service separately before enabling Send. No Gmail credentials belong in the public React source or repository.
+The Contact app sends messages through [FormSubmit](https://formsubmit.co/) to `abhishekjain09164@gmail.com`. Change the `email` field in `src/data/profile.js` to change both the receiving address and direct email link. Delivery logic is in `src/lib/contact.js`; the subject is **Portfolio message — byabhishek.me**, and Reply-To is the visitor's email.
+
+When setting up a new recipient or website, send one clearly labelled test from the live Contact app, check Inbox and Spam, and activate the form if FormSubmit asks. Then confirm receipt before relying on delivery. FormSubmit acceptance does not guarantee inbox placement. Gmail filters for AJ Studio enquiries may not match the portfolio's separate subject.
+
+Preview message stays local. Send shares the visitor's name, email, optional phone and message with FormSubmit for email delivery. Failed or unconfirmed requests keep the form contents, and no automatic retry sends duplicates. `npm test` checks delivery logic using mocked responses and sends no real email. No Gmail credentials belong in the public React source or repository.
 
 ## Google Search
 

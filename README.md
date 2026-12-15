@@ -46,7 +46,8 @@ Node.js 22.12+ is required. If port 4180 is busy, use `npm run dev -- --port 418
 | `src/components/PortfolioApps.jsx` | Content/layout of Welcome, About, Skills, Education, Courses and Terminal. |
 | `src/components/Learning.jsx` | Education, Skills and Certificates tabs in the single Learning app. |
 | `src/components/learning.css` | Learning tabs, independent content scrolling and narrow-window layout. |
-| `src/components/Contact.jsx` | Name, email, optional phone and message form; local preview only. |
+| `src/components/Contact.jsx` | Name, email, optional phone and message form; preview and sending states. |
+| `src/lib/contact.js` | FormSubmit delivery endpoint, email subject, reply address and response handling. |
 | `src/components/contact.css` | Contact form layout, inputs and preview styling. |
 | `src/components/Window.jsx` | Window controls, dragging, resizing and keyboard movement. |
 | `src/components/window.css` | Open, close, minimize and restore animations; resize handles. |
@@ -101,9 +102,11 @@ Edit glyphs in `src/components/DesktopClock.jsx`, and size/spacing in `src/compo
 
 ## Contact and privacy
 
-The Contact app contains required name, email and message fields, plus an optional phone field. Preview message validates the fields and shows what was entered. Send message is disabled and the interface clearly states that delivery is unavailable. Nothing is sent, downloaded or stored persistently. Details stay in React memory while the window is open or minimized; closing the window or refreshing clears them.
+The Contact app contains required name, email and message fields, plus an optional phone field. Preview message validates and displays the fields locally. Send message submits them to [FormSubmit](https://formsubmit.co/) for delivery to the email in `src/data/profile.js`, currently `abhishekjain09164@gmail.com`. The subject is **Portfolio message — byabhishek.me**, and Reply-To uses the visitor's email. The portfolio remains independent of AJ Studio.
 
-Connect Gmail later through a server-side delivery endpoint, with validation and success/error responses, before enabling Send message. Do not place Gmail tokens or passwords in the React code.
+Fields clear only after FormSubmit confirms acceptance. Requests time out after 30 seconds without automatic retries; failures keep the entered message. A timeout does not prove the email was not delivered. A hidden honeypot helps filter bots, and the form explains which details are shared. The app does not persist drafts; closing the window or refreshing clears them. Visitors can also use the direct email link.
+
+FormSubmit may request activation for a new website or recipient. Check the recipient inbox and Spam for its activation email and activate that form before relying on delivery. An accepted submission is not proof of inbox placement. Do not place Gmail tokens or passwords in the React code. See `DEPLOYMENT.md` for setup and testing.
 
 Motion follows the device's reduced-motion preference, including changes while the portfolio is open. The removed Settings app's old preferences are no longer read. There are no analytics, tracking, fake account controls, backend credentials or uploaded private documents.
 
@@ -117,7 +120,7 @@ npm run build
 npm run preview
 ```
 
-- Tests cover window restoration, duplicate prevention, screen bounds, all eight resize directions, phone resizing, desktop toggling, dock minimize/restore behaviour, Learning search/shortcut routes, and clock date rollover in India.
+- Tests cover window restoration, duplicate prevention, screen bounds, all eight resize directions, phone resizing, desktop toggling, dock minimize/restore behaviour, Learning search/shortcut routes, clock date rollover in India, and contact delivery success, rejection, activation, network failure and timeout handling. Contact tests use mocked responses and do not send emails.
 - `build` produces the static production site in `dist/`.
 - `preview` serves that build at http://127.0.0.1:4181/.
 - Building never publishes the website. Edit source files, not `dist/`.
