@@ -119,6 +119,9 @@ export default function App() {
       <div className="menu-left"><div className="system-menu-wrap" ref={menuRef}><button className="system-brand" aria-label="Open desktop menu" aria-expanded={systemMenu} onClick={() => setSystemMenu(value => !value)}><span className="profile-logo system-logo"><img src={`/${profile.logo.replace(/^\//, '')}`} alt="" /><span className="static-logo" aria-hidden="true">AJ</span></span><span>Abhishek OS</span></button>{systemMenu && <div className="system-menu"><div><strong>Abhishek OS</strong><span>A personal student portfolio</span></div><button onClick={() => open('welcome')}><Icon name="home" size={16} />Welcome</button><button onClick={() => { setSystemMenu(false); setLauncher(true); }}><Icon name="search" size={16} />Find an app<kbd>Ctrl K</kbd></button><button onClick={showDesktop}><Icon name="desktop" size={16} />Show desktop</button><button onClick={() => open('contact')}><Icon name="mail" size={16} />Contact</button></div>}</div><span className="menubar-divider" /><span className="active-app-name">{activeWindow ? appById[activeWindow.id].name : 'Desktop'}</span></div>
       <div className="menu-right"><button id="open-app-search" className="menu-icon" aria-label="Search apps" onClick={() => setLauncher(true)}><Icon name="search" size={16} /></button><MenuClock /></div>
     </header>
+    <nav className="mobile-section-nav" aria-label="Portfolio sections">
+      {[['about', 'About'], ['learning', 'Learning'], ['contact', 'Contact']].map(([id, label]) => <button key={id} type="button" aria-pressed={activeWindow?.id === id} onClick={() => open(id)}>{label}</button>)}
+    </nav>
     <main className="desktop" aria-label="Abhishek’s portfolio desktop">
       <DesktopClock />
       <div className="desktop-signature" aria-hidden="true"><span>A PERSONAL SPACE BY</span><strong>Abhishek Jain.</strong><p>Learning. Building. Figuring it out.</p></div>

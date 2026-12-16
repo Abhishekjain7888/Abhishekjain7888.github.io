@@ -1,0 +1,30 @@
+/* Small Welcome addition and phone navigation; desktop window styling stays in os-polish.css. */
+.current-learning { display: flex; align-items: flex-start; gap: 13px; margin-top: 18px; padding: 16px; border: 1px solid #cbb6f426; border-radius: 12px; background: #cbb6f409; }
+.current-learning-symbol { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 9px; color: #cbb6f4; background: #cbb6f412; }
+.current-learning-copy { min-width: 0; }
+.current-learning .current-learning-label { margin: 0 0 5px; color: #bcb0ce; font-size: 11px; font-weight: 500; }
+.current-learning h2 { margin: 0; color: #eee8f7; font-size: 16px; line-height: 1.4; font-weight: 600; }
+.current-learning-copy > p:not(.current-learning-label) { margin: 6px 0 0; color: #b8b1c4; font-size: 13px; line-height: 1.65; }
+.current-learning button { min-height: 40px; margin: 5px 0 -7px; padding: 7px 0; background: transparent; color: #d4c1f2; font-size: 13px; font-weight: 500; text-align: left; }
+.current-learning button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.current-learning button > span { margin-left: 4px; }
+.mobile-section-nav, .mobile-welcome-tip { display: none; }
+
+@media (max-width: 700px) {
+  .mobile-section-nav { position: fixed; z-index: 90; top: 44px; inset-inline: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; height: 56px; padding: 6px 12px; background: #171421ed; border-bottom: 1px solid #ffffff14; backdrop-filter: blur(20px); }
+  .mobile-section-nav button { min-width: 0; min-height: 44px; padding: 8px; border-radius: 8px; background: transparent; color: #d1c9df; font-size: 15px; font-weight: 550; }
+  .mobile-section-nav button:hover { background: #ffffff09; color: #fff; }
+  .mobile-section-nav button[aria-pressed=true] { background: #cbb6f41c; color: #f1e9ff; box-shadow: inset 0 0 0 1px #cbb6f42e; }
+  .mobile-section-nav button:focus-visible, .current-learning button:focus-visible { outline: 2px solid #cbb6f4; outline-offset: 2px; }
+  .mobile-panel { border-radius: 12px; }
+  .mobile-panel .window-bar { cursor: default; }
+  .mobile-panel .window-controls { flex-basis: 72px; width: 72px; }
+  .current-learning { gap: 10px; padding: 14px 12px; }
+  .current-learning-symbol { flex-basis: 30px; height: 32px; }
+  .current-learning .current-learning-label { font-size: 12px; }
+  .current-learning-copy > p:not(.current-learning-label) { font-size: 14px; }
+  .current-learning button { min-height: 44px; font-size: 14px; }
+  .desktop-welcome-tip { display: none; }
+  .mobile-welcome-tip { display: inline; }
+  .wallpaper-luffy .desktop-clock { top: 86px; }
+}

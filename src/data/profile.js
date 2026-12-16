@@ -4,6 +4,11 @@ export default {
   "location": "Jabalpur, India",
   "email": "abhishekjain09164@gmail.com",
   "cohort": "2024–2028",
+  "currentLearning": {
+    "title": "SQL & database basics",
+    "description": "Studying Database Management Systems, with SQL practice alongside my coursework.",
+    "target": "skills"
+  },
   "focus": [
     {
       "name": "Connected systems",

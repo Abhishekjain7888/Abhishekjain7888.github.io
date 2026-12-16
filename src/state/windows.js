@@ -1,6 +1,7 @@
 export function initialWindow(id, viewport, offset = 0) {
   if (viewport.width <= 700) {
-    return clampRect({ id, minimized: false, desktopHidden: false, maximized: false, x: 12, y: 54, width: viewport.width - 24, height: viewport.height - 148 }, viewport);
+    const limits = windowLimits(viewport);
+    return clampRect({ id, minimized: false, desktopHidden: false, maximized: false, x: 12, y: limits.top, width: viewport.width - 24, height: limits.maxHeight }, viewport);
   }
   const hasClockColumn = viewport.width >= 900;
   const wide = viewport.width >= 1050;
@@ -25,7 +26,7 @@ export function clampRect(rect, viewport) {
 
 export function windowLimits(viewport) {
   const mobile = viewport.width <= 700;
-  const top = mobile ? 54 : 46;
+  const top = mobile ? 108 : 46;
   const maxWidth = Math.max(1, viewport.width - 24);
   const maxHeight = Math.max(1, viewport.height - top - 86);
   return { left: 8, right: viewport.width - 8, top, bottom: viewport.height - 86, maxWidth, maxHeight, minWidth: Math.min(mobile ? 280 : 420, maxWidth), minHeight: Math.min(mobile ? 240 : 320, maxHeight) };
@@ -34,6 +35,13 @@ export function windowLimits(viewport) {
 export function maximizedRect(viewport) {
   const limits = windowLimits(viewport);
   return { x: 8, y: limits.top, width: viewport.width - 16, height: limits.maxHeight };
+}
+
+// Phone reading panels fill the width while keeping navigation and the dock reachable.
+// This is display geometry only; the desktop window's saved size remains separate.
+export function mobilePanelRect(viewport) {
+  const limits = windowLimits(viewport);
+  return { x: 0, y: limits.top, width: viewport.width, height: limits.maxHeight };
 }
 
 // Resize from any edge while keeping the opposite edge stationary.

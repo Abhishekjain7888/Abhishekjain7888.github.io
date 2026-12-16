@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { initialWindow, windowReducer, clampRect, resizeRect, maximizedRect, windowLimits } from '../src/state/windows.js';
+import { initialWindow, windowReducer, clampRect, resizeRect, maximizedRect, windowLimits, mobilePanelRect } from '../src/state/windows.js';
 const viewport = { width: 1280, height: 900 };
 
 test('opening an existing minimized app restores and focuses it without duplicates', () => {
@@ -211,5 +211,19 @@ test('maximized geometry fits phone and desktop screens without changing the res
     assert.equal(bounds.y + bounds.height, size.height - 86);
     const maximized = windowReducer([start], { type: 'maximize', id: 'welcome' });
     assert.deepEqual(windowReducer(maximized, { type: 'maximize', id: 'welcome' }), [start]);
+  }
+});
+
+
+test('phone reading panels span the screen and leave text navigation and dock unobstructed', () => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
+    const panel = mobilePanelRect(viewport);
+    assert.equal(panel.x, 0);
+    assert.equal(panel.width, viewport.width);
+    assert.ok(panel.y >= 100, 'the 44px menu and 56px navigation need their own space');
+    assert.ok(panel.height > 0);
+    assert.ok(panel.y + panel.height <= viewport.height - 86, 'dock stays outside the panel');
+    const welcome = initialWindow('welcome', viewport);
+    assert.ok(welcome.y >= panel.y, 'floating phone apps must also clear the navigation');
   }
 });

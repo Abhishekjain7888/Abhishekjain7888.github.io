@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon, AppIcon } from './Icon.jsx';
-import { clampRect, maximizedRect, resizeRect } from '../state/windows.js';
+import { clampRect, maximizedRect, mobilePanelRect, resizeRect } from '../state/windows.js';
 import './window.css';
 
 const resizeEdges = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
@@ -17,12 +17,13 @@ export default function Window({ app, window: state, index, active, dispatch, vi
   const [draft, setDraft] = useState(null);
   const [phase, setPhase] = useState(state.minimized ? 'hidden' : 'opening');
   const [zooming, setZooming] = useState(false);
-  const baseRect = state.maximized ? maximizedRect(viewport) : state;
+  const mobilePanel = mobile && ['about', 'learning', 'contact'].includes(app.id);
+  const baseRect = mobilePanel ? mobilePanelRect(viewport) : state.maximized ? maximizedRect(viewport) : state;
   const focus = () => dispatch({ type: 'focus', id: app.id });
 
   useLayoutEffect(() => {
     const dock = document.getElementById(`dock-${app.id}`)?.getBoundingClientRect();
-    const rect = state.maximized ? maximizedRect(viewport) : state;
+    const rect = baseRect;
     if (dock && element.current) {
       element.current.style.setProperty('--dock-x', `${dock.x + dock.width / 2 - rect.x - rect.width / 2}px`);
       element.current.style.setProperty('--dock-y', `${dock.y + dock.height / 2 - rect.y - rect.height / 2}px`);
@@ -71,7 +72,7 @@ export default function Window({ app, window: state, index, active, dispatch, vi
   }
 
   function start(event, kind) {
-    if (state.maximized || event.button !== 0 || gesture.current || (kind === 'move' && event.target.closest('button'))) return;
+    if (mobilePanel || state.maximized || event.button !== 0 || gesture.current || (kind === 'move' && event.target.closest('button'))) return;
     event.preventDefault();
     window.clearTimeout(phaseTimer.current);
     gesture.current = { kind, pointerId: event.pointerId, px: event.clientX, py: event.clientY, start: state, latest: state };
@@ -108,7 +109,7 @@ export default function Window({ app, window: state, index, active, dispatch, vi
   }
 
   function keyboardMove(event) {
-    if (state.maximized || event.target !== event.currentTarget) return;
+    if (mobilePanel || state.maximized || event.target !== event.currentTarget) return;
     const step = event.shiftKey ? 40 : 10;
     const directions = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     const delta = directions[event.key];
@@ -118,21 +119,21 @@ export default function Window({ app, window: state, index, active, dispatch, vi
   }
 
   const moving = gesture.current?.kind === 'move';
-  const rect = draft && !moving ? draft : baseRect;
+  const rect = draft && !moving && !mobilePanel ? draft : baseRect;
   const style = { zIndex: index + 10, left: rect.x, top: rect.y, width: rect.width, height: rect.height, ...(moving && draft ? { transform: `translate3d(${draft.x - state.x}px, ${draft.y - state.y}px, 0)` } : {}) };
   const hidden = state.minimized && phase === 'hidden';
-  return <section ref={element} role="region" inert={state.minimized || phase === 'closing' || (mobile && !active) ? true : undefined} aria-label={`${app.name} window`} className={`os-window ${active ? 'active-window' : ''} ${state.maximized ? 'maximized' : ''} ${hidden ? 'minimized' : ''} ${draft ? 'is-manipulating' : ''} ${zooming ? 'is-zooming' : ''} is-${phase} app-window-${app.id}`} style={style} onPointerDownCapture={() => { if (!active && !state.minimized) focus(); }} onFocusCapture={() => { if (!active && !state.minimized) focus(); }}>
-    <header id={`window-title-${app.id}`} className="window-bar" onPointerDown={event => start(event, 'move')} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onDoubleClick={event => { if (!event.target.closest('button')) action('maximize'); }} tabIndex={0} onKeyDown={keyboardMove} aria-label={`${app.name} title bar. Drag or use arrow keys to move this window.`}>
+  return <section ref={element} role="region" inert={state.minimized || phase === 'closing' || (mobile && !active) ? true : undefined} aria-label={`${app.name} window`} className={`os-window ${active ? 'active-window' : ''} ${mobilePanel ? 'mobile-panel' : ''} ${state.maximized ? 'maximized' : ''} ${hidden ? 'minimized' : ''} ${draft ? 'is-manipulating' : ''} ${zooming ? 'is-zooming' : ''} is-${phase} app-window-${app.id}`} style={style} onPointerDownCapture={() => { if (!active && !state.minimized) focus(); }} onFocusCapture={() => { if (!active && !state.minimized) focus(); }}>
+    <header id={`window-title-${app.id}`} className="window-bar" onPointerDown={event => start(event, 'move')} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onDoubleClick={event => { if (!mobilePanel && !event.target.closest('button')) action('maximize'); }} tabIndex={0} onKeyDown={keyboardMove} aria-label={mobilePanel ? `${app.name} panel` : `${app.name} title bar. Drag or use arrow keys to move this window.`}>
       <div className="window-controls">
         <button className="window-close" aria-label={`Close ${app.name}`} onClick={() => action('close')}><Icon name="close" size={10} /></button>
         <button className="window-minimize" aria-label={`Minimize ${app.name}`} onClick={() => action('minimize')}><Icon name="minus" size={10} /></button>
-        <button className="window-maximize" aria-label={`${state.maximized ? 'Restore' : 'Maximize'} ${app.name}`} onClick={() => action('maximize')}><Icon name={state.maximized ? 'restore' : 'maximize'} size={9} /></button>
+        {!mobilePanel && <button className="window-maximize" aria-label={`${state.maximized ? 'Restore' : 'Maximize'} ${app.name}`} onClick={() => action('maximize')}><Icon name={state.maximized ? 'restore' : 'maximize'} size={9} /></button>}
       </div>
       <div className="window-title"><AppIcon app={app} small /><span>{app.title}</span></div>
       <span className="window-bar-tag">{app.id === 'terminal' ? 'local' : ''}</span>
     </header>
     <div className="window-content">{children}</div>
-    {!state.maximized && resizeEdges.map(edge => <button key={edge} type="button" className={`window-resize resize-${edge}`} tabIndex={edge === 'se' ? 0 : -1} aria-label={`Resize ${app.name} from the ${edgeNames[edge]}${edge === 'se' ? '. Use arrow keys.' : ''}`} onPointerDown={event => start(event, edge)} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onKeyDown={event => {
+    {!mobilePanel && !state.maximized && resizeEdges.map(edge => <button key={edge} type="button" className={`window-resize resize-${edge}`} tabIndex={edge === 'se' ? 0 : -1} aria-label={`Resize ${app.name} from the ${edgeNames[edge]}${edge === 'se' ? '. Use arrow keys.' : ''}`} onPointerDown={event => start(event, edge)} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onKeyDown={event => {
       const step = event.shiftKey ? 40 : 10;
       const directions = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
       if (!directions[event.key]) return;

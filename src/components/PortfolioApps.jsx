@@ -23,9 +23,13 @@ export function Welcome({ open }) {
         <div className="welcome-emblem"><div className="emblem-ring" /><Logo /><span className="emblem-label">Nice to meet you.</span></div>
       </div>
       <div className="welcome-details"><span><Icon name="education" size={16} />B.Tech CSE</span><span>2024–2028</span><span>Gyan Ganga ITS</span></div>
+      <section className="current-learning" aria-labelledby="current-learning-title">
+        <div className="current-learning-symbol" aria-hidden="true"><Icon name="database" size={22} /></div>
+        <div className="current-learning-copy"><p className="current-learning-label">Currently learning</p><h2 id="current-learning-title">{profile.currentLearning.title}</h2><p>{profile.currentLearning.description}</p><button type="button" onClick={() => open(profile.currentLearning.target)}>View learning <span aria-hidden="true">↗</span></button></div>
+      </section>
       <div className="welcome-section-heading"><h2>Take a look around</h2><span>3 favourites</span></div>
       <div className="quick-files">{['about', 'learning', 'contact'].map(id => <button key={id} onClick={() => open(id)}><AppIcon app={appById[id]} /><strong>{appById[id].name}</strong><span>{id === 'about' ? 'A little about me' : id === 'learning' ? 'Education, skills & certificates' : 'Say hello'}</span></button>)}</div>
-      <div className="welcome-footnote"><Icon name="desktop" size={14} /><span>Drag windows to arrange your space. Explore the dock below.</span></div>
+      <div className="welcome-footnote"><Icon name="desktop" size={14} /><span className="desktop-welcome-tip">Drag windows to arrange your space. Explore the dock below.</span><span className="mobile-welcome-tip">Use the labelled navigation above or explore the dock below.</span></div>
     </div>
   </div>;
 }

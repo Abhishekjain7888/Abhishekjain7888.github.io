@@ -26,19 +26,25 @@
         border-bottom: 1px solid #2c2d36;
       }
       header strong { font-weight: 600; }
+      header { flex-wrap: wrap; }
       header span { margin-left: 12px; color: #a6a8b8; }
+      .widths { display: flex; gap: 6px; }
+      .widths button { min-height: 36px; padding: 5px 10px; border: 1px solid #535563; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+      .widths button[aria-pressed="true"] { border-color: #bca8e0; background: #bca8e026; }
+      .widths button:focus-visible { outline: 2px solid #c7c6ff; outline-offset: 3px; }
       a { color: #c7c6ff; text-underline-offset: 4px; }
       a:focus-visible { outline: 2px solid #c7c6ff; outline-offset: 5px; }
-      main { display: grid; place-items: center; min-height: 0; overflow: hidden; }
+      main { display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
       .phone {
-        width: 390px;
-        height: 844px;
+        flex-shrink: 0;
+        width: var(--preview-width, 390px);
+        height: var(--preview-height, 844px);
         border-radius: 28px;
         overflow: hidden;
         box-shadow: 0 0 0 7px #383a46, 0 20px 80px #0008;
         transform: scale(var(--preview-scale, .8));
       }
-      iframe { display: block; width: 390px; height: 844px; border: 0; background: #181824; }
+      iframe { display: block; width: 100%; height: 100%; border: 0; background: #181824; }
       @media (max-width: 480px) {
         header { padding: 12px 16px; font-size: 12px; }
         header span { display: block; margin: 0; }
@@ -47,7 +53,8 @@
   </head>
   <body>
     <header>
-      <div><strong>Phone preview</strong><span>390 × 844</span></div>
+      <div><strong>Phone preview</strong><span id="preview-size">390 × 844</span></div>
+      <div class="widths" role="group" aria-label="Preview screen size"><button type="button" data-width="320" data-height="568" aria-pressed="false">320px</button><button type="button" data-width="390" data-height="844" aria-pressed="true">390px</button><button type="button" data-width="430" data-height="932" aria-pressed="false">430px</button></div>
       <a href="./">Full browser view</a>
     </header>
     <main>
@@ -57,10 +64,21 @@
     </main>
     <script>
       const stage = document.querySelector('main');
+      let previewWidth = 390;
+      let previewHeight = 844;
       function fitPhone() {
-        const scale = Math.min(1, (stage.clientWidth - 40) / 390, (stage.clientHeight - 40) / 844);
+        const scale = Math.min(1, (stage.clientWidth - 40) / previewWidth, (stage.clientHeight - 40) / previewHeight);
         document.documentElement.style.setProperty('--preview-scale', Math.max(.1, scale));
       }
+      document.querySelectorAll('[data-width]').forEach(button => button.addEventListener('click', () => {
+        previewWidth = Number(button.dataset.width);
+        previewHeight = Number(button.dataset.height);
+        document.documentElement.style.setProperty('--preview-width', `${previewWidth}px`);
+        document.documentElement.style.setProperty('--preview-height', `${previewHeight}px`);
+        document.getElementById('preview-size').textContent = `${previewWidth} × ${previewHeight}`;
+        document.querySelectorAll('[data-width]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+        fitPhone();
+      }));
       new ResizeObserver(fitPhone).observe(stage);
       fitPhone();
     </script>
